@@ -1,82 +1,35 @@
-:spring_version: current
-:spring_boot_version: 2.0.1.RELEASE
-:Controller: http://docs.spring.io/spring/docs/{spring_version}/javadoc-api/org/springframework/stereotype/Controller.html
-:DispatcherServlet: http://docs.spring.io/spring/docs/{spring_version}/javadoc-api/org/springframework/web/servlet/DispatcherServlet.html
-:SpringApplication: http://docs.spring.io/spring-boot/docs/{spring_boot_version}/api/org/springframework/boot/SpringApplication.html
-:ResponseBody: http://docs.spring.io/spring/docs/{spring_version}/javadoc-api/org/springframework/web/bind/annotation/ResponseBody.html
-:toc:
-:icons: font
-:source-highlighter: prettify
-:project_id: draft-gs-template
-This guide walks you through the process of creating a Spring application.
+= Spring Boot Getting Started Guide
 
-== What you'll build
+This sample uses Spring Boot 4.2.1 and Temurin Java 17.0.21.1+2.
+The initial directory is a starting template. The complete directory contains
+the example application and its endpoint test.
 
-You'll build a Spring application.
+== Build and run
 
+Use Java 17.0.21.1+2. The maintained wrappers select Maven 3.10.3 or Gradle 9.9.4.
+From `complete`, run either `./mvnw --batch-mode verify` or
+`./gradlew --no-daemon --no-scan build`.
+Run `java -jar target/draft-gs-template-0.1.0.jar` after the Maven build.
+The application returns `Hello World` at `http://localhost:8080/greeting`.
+The empty initial template can be checked with Maven's repackage step skipped
+or Gradle's `classes test` tasks, until an application entry point is added.
 
-== What you'll need
+== Validation and recovery
 
-:java_version: 1.8
-include::https://raw.githubusercontent.com/spring-guides/getting-started-macros/master/prereq_editor_jdk_buildtools.adoc[]
+A clean checkout needs only the pinned JDK and network access to the official
+build tools and Maven Central. The wrappers download the declared build tool.
+No credentials, provider account or deployment setup are required.
+Hosted validation builds the Maven and Gradle paths, tests the complete
+endpoint, and generates a standard CycloneDX list of direct and transitive
+Maven dependencies, including tests. The audit uses whole public databases
+and networking disabled while scanning. No dependency list is sent to an
+online scanner. Gradle resolves and audits its own dependency locks as well.
+Regenerate each project lock with `./gradlew dependencies --write-locks` when
+dependencies change, review it and commit it through a PR.
 
-include::https://raw.githubusercontent.com/spring-guides/getting-started-macros/master/how_to_complete_this_guide.adoc[]
-
-
-include::https://raw.githubusercontent.com/spring-guides/getting-started-macros/master/hide-show-gradle.adoc[]
-
-include::https://raw.githubusercontent.com/spring-guides/getting-started-macros/master/hide-show-maven.adoc[]
-
-include::https://raw.githubusercontent.com/spring-guides/getting-started-macros/master/hide-show-sts.adoc[]
-
-
-
-[[initial]]
-== Create a resource controller
-
-Create a new controller for your Spring application:
-
-`src/main/java/hello/GreetingController.java`
-[source,java]
-----
-include::complete/src/main/java/hello/GreetingController.java[]
-----
-
-NOTE: The above example does not specify `GET` vs. `PUT`, `POST`, and so forth, because `@RequestMapping` maps all HTTP operations by default. Use `@RequestMapping(method=GET)` to narrow this mapping.
-
-
-== Make the application executable
-
-Although it is possible to package this service as a traditional link:/understanding/WAR[WAR] file for deployment to an external application server, the simpler approach demonstrated below creates a standalone application. You package everything in a single, executable JAR file, driven by a good old Java `main()` method. Along the way, you use Spring's support for embedding the link:/understanding/Tomcat[Tomcat] servlet container as the HTTP runtime, instead of deploying to an external instance.
-
-
-`src/main/java/hello/Application.java`
-[source,java]
-----
-include::complete/src/main/java/hello/Application.java[]
-----
-
-include::https://raw.githubusercontent.com/spring-guides/getting-started-macros/master/spring-boot-application.adoc[]
-
-include::https://raw.githubusercontent.com/spring-guides/getting-started-macros/master/build_an_executable_jar_subhead.adoc[]
-
-include::https://raw.githubusercontent.com/spring-guides/getting-started-macros/master/build_an_executable_jar_with_both.adoc[]
-
-
-Logging output is displayed. The service should be up and running within a few seconds.
-
-
-== Test the application
-
-Now that the application is running, you can test it.
-
-
-== Summary
-
-Congratulations! You've just developed a Spring application! 
-
-
-
-
-include::https://raw.githubusercontent.com/spring-guides/getting-started-macros/master/footer.adoc[]
-
+The migration follows the maintained Spring guide's Boot 4 build and test
+patterns, adapted to preserve this sample's package and endpoint. See
+https://github.com/spring-guides/gs-spring-boot-docker[the maintained guide] and
+https://docs.spring.io/spring-boot/system-requirements.html[Spring requirements].
+The old Java 8, Spring Boot 2 and Docker plugin instructions are superseded.
+These checks do not establish a deployed service or verify a production host.
