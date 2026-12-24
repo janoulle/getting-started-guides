@@ -21,3 +21,5 @@ dependencies {
 
 tasks.named('test') { useJUnitPlatform() }
 tasks.named('bootJar') { archiveBaseName = 'draft-gs-template' }
+
+dependencyLocking { lockAllConfigurations() }
